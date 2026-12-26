@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacob Lande (1860–1921) — Genealogical &amp; Historical Research Dossier</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    background-color: #f8f5ef;
+    color: #2b3036;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+  }
+  .serif-heading {
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 280px;
+    max-height: 360px;
+  }
+  @media (min-width: 768px) {
+    .chart-container {
+      height: 300px;
+    }
+  }
+  .tab-active {
+    background-color: #365266;
+    color: #f8f5ef;
+    border-color: #365266;
+  }
+  .tab-inactive {
+    background-color: #efeae1;
+    color: #3b444d;
+    border-color: #d8d0c2;
+  }
+  .tab-inactive:hover {
+    background-color: #e4ddd1;
+  }
+  @media print {
+    .no-print { display: none !important; }
+    section.hidden { display: block !important; page-break-inside: avoid; margin-top: 1.5rem; }
+    body { background-color: #ffffff; }
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+<!-- Chosen Palette: Archival Warmth (Warm parchment neutral #f8f5ef background, white surface cards, fjord slate #365266 primary, Montana bronze #a86442 subtle accent, warm stone #d8d0c2 borders) -->
+<!-- Application Structure Plan: Preserves the five-tab SPA structure (Overview & Timeline, 1. Norwegian Origins, 2. Migration & Land, 3. Ranching & Census, Archive Tracker) while integrating family kinship cards, a Norwegian genealogy glossary, a migration distance chart, 1900 open-range ranching and county-split context, direct archive links, and localStorage-backed progress/notes with JSON export/import for collaborative GitHub Pages sharing. -->
+<!-- Visualization & Content Choices: Life Span & Migration Distance -> Goal: Compare/Change -> Chart.js Horizontal Bar Charts (Canvas). Source Status -> Goal: Inform/Track -> Chart.js Doughnut Chart (Canvas). Category Coverage -> Goal: Compare -> Chart.js Stacked Bar Chart (Canvas). Kinship Cards, County Timeline, Direct Links Hub, Glossary, Copyable Queries, and Persistent Notes -> HTML/CSS/Tailwind + Vanilla JS. NO SVG graphics used. NO Mermaid JS used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<header class="bg-[#2c3e4c] text-[#f8f5ef] shadow-sm border-b border-[#1f2d38] sticky top-0 z-30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="text-xs uppercase tracking-widest text-[#d4b099] font-semibold">Primary-Source Genealogical Dossier</div>
+        <h1 class="serif-heading text-2xl sm:text-3xl font-bold tracking-tight">Jacob Lande <span class="font-normal text-[#cbd5de] text-lg sm:text-xl">(1860–1921)</span></h1>
+        <p class="text-xs sm:text-sm text-[#cbd5de]">Also recorded as Jakob Lande, Jake Lande &amp; Jacob Landa &middot; Fjelberg, Hordaland, Norway &rarr; Southern Montana, USA</p>
+      </div>
+      <div class="flex flex-wrap gap-2 items-center no-print">
+        <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#3b5568] border border-[#537085] text-[#f8f5ef]">&#9875; Emigrated 1881</span>
+        <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#a86442] text-[#f8f5ef]">&#9733; 1900 Brand Book: 150 Head</span>
+        <button onclick="window.print()" class="px-3 py-1 rounded-full text-xs font-medium bg-[#f8f5ef] text-[#2c3e4c] hover:bg-[#e7e1d6] transition cursor-pointer">&#128424; Print / Save PDF</button>
+      </div>
+    </div>
+
+    <nav class="mt-4 flex flex-wrap gap-2 no-print" aria-label="Research Sections">
+      <button onclick="switchTab('overview')" id="btn-overview" class="tab-active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition">Overview &amp; Family</button>
+      <button onclick="switchTab('norway')" id="btn-norway" class="tab-inactive px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition">1. Norwegian Origins</button>
+      <button onclick="switchTab('migration')" id="btn-migration" class="tab-inactive px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition">2. Migration &amp; Land</button>
+      <button onclick="switchTab('montana')" id="btn-montana" class="tab-inactive px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition">3. Ranching &amp; Census</button>
+      <button onclick="switchTab('checklist')" id="btn-checklist" class="tab-inactive px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition">Archive Tracker</button>
+    </nav>
+  </div>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+  <section id="tab-overview" class="space-y-6">
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <h2 class="serif-heading text-xl font-bold text-[#2c3e4c] mb-2">Executive Summary &amp; Anchor Profile</h2>
+      <p class="text-sm text-[#4a525a] leading-relaxed">
+        This interactive family research hub compiles verified anchor facts alongside archival search tools for Norwegian-American pioneer <strong>Jacob Lande</strong> (1860–1921). Born July 29, 1860, on the <em>Landa</em> farm in <strong>Fjelberg parish, Hordaland</strong> (modern Vestland), western Norway, Jacob emigrated in 1881 and worked his way westward through <strong>Polk County, Wisconsin</strong>, <strong>Washington state</strong>, and the <strong>Gallatin Valley, Montana</strong> before settling along East Rosebud / Beaver Creek near <strong>Absarokee</strong> around 1893. In 1894 he married <strong>Abigail &ldquo;Abbie&rdquo; Hundley</strong> (daughter or step-daughter of pioneer Alex Hundley / Hundly), and by 1900 was running 150 head of cattle. He passed away on March 29, 1921, in <strong>Joliet, Carbon County, Montana</strong>.
+      </p>
+      <div class="mt-4 pt-3 border-t border-[#ece5d8] grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[#4a525a]">
+        <div><strong class="text-[#2c3e4c]">Name Variants to Track:</strong> Jacob Lande, Jakob Lande, Jacob Landa, Jake Lande, J. Lande</div>
+        <div><strong class="text-[#2c3e4c]">Known Family Link:</strong> Abigail &ldquo;Abbie&rdquo; Hundley (m. 1894); Alex Hundley / Hundly (father/stepfather)</div>
+        <div><strong class="text-[#2c3e4c]">County Boundary Note:</strong> Absarokee shifted from Carbon County to Stillwater County in 1913</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-4 shadow-sm">
+        <div class="text-xs uppercase tracking-wider text-[#6c757d] font-semibold">Birth Date &amp; Farm</div>
+        <div class="serif-heading text-lg font-bold text-[#2c3e4c] mt-1">Jul 29, 1860</div>
+        <div class="text-xs text-[#555d66] mt-0.5">Landa, Fjelberg, Hordaland</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-4 shadow-sm">
+        <div class="text-xs uppercase tracking-wider text-[#6c757d] font-semibold">Emigration Year</div>
+        <div class="serif-heading text-lg font-bold text-[#365266] mt-1">1881 (Age 20–21)</div>
+        <div class="text-xs text-[#555d66] mt-0.5">Note: &ldquo;Bugur&rdquo; &rarr; Bergen / Fjelberg</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-4 shadow-sm">
+        <div class="text-xs uppercase tracking-wider text-[#6c757d] font-semibold">Marriage &amp; Herd</div>
+        <div class="serif-heading text-lg font-bold text-[#a86442] mt-1">1894 &middot; 150 Head</div>
+        <div class="text-xs text-[#555d66] mt-0.5">Abigail &ldquo;Abbie&rdquo; Hundley</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-4 shadow-sm">
+        <div class="text-xs uppercase tracking-wider text-[#6c757d] font-semibold">Death &amp; Location</div>
+        <div class="serif-heading text-lg font-bold text-[#2c3e4c] mt-1">Mar 29, 1921</div>
+        <div class="text-xs text-[#555d66] mt-0.5">Joliet, Carbon County, MT</div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <h3 class="serif-heading text-lg font-bold text-[#2c3e4c] mb-1">Interactive Family &amp; Kinship Map</h3>
+      <p class="text-xs text-[#5c646d] mb-4">Click any card to view research notes for that family member. Dashed cards represent slots waiting to be filled from Fjelberg parish books and 1900–1920 censuses.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        <button onclick="showKin('parents')" class="text-left p-4 rounded-xl border-2 border-dashed border-[#c5baa7] bg-[#f8f5ef] hover:border-[#365266] transition cursor-pointer">
+          <div class="text-[11px] uppercase tracking-wider text-[#6c757d] font-semibold">Norwegian Generation</div>
+          <div class="serif-heading font-bold text-[#2c3e4c] mt-1">Landa Parents &amp; Siblings</div>
+          <div class="text-xs text-[#555d66] mt-0.5">Fjelberg Parish, Hordaland</div>
+          <div class="mt-2 inline-block px-2 py-0.5 rounded bg-[#e4ddd1] text-[11px] font-medium text-[#3b444d]">Pending 1860 Baptism</div>
+        </button>
+
+        <div class="flex flex-col gap-3">
+          <button onclick="showKin('jacob')" class="text-left p-4 rounded-xl border-2 border-[#365266] bg-[#365266] text-[#f8f5ef] shadow-sm hover:opacity-95 transition cursor-pointer">
+            <div class="text-[11px] uppercase tracking-wider text-[#d4b099] font-semibold">Pioneer Subject</div>
+            <div class="serif-heading text-lg font-bold mt-0.5">Jacob Lande</div>
+            <div class="text-xs text-[#cbd5de]">b. Jul 29, 1860 &middot; d. Mar 29, 1921</div>
+          </button>
+          <button onclick="showKin('abbie')" class="text-left p-4 rounded-xl border-2 border-[#a86442] bg-[#fdfaf6] hover:bg-[#f4efe6] transition cursor-pointer">
+            <div class="text-[11px] uppercase tracking-wider text-[#a86442] font-semibold">Spouse (m. 1894)</div>
+            <div class="serif-heading font-bold text-[#2c3e4c] mt-0.5">Abigail &ldquo;Abbie&rdquo; Hundley</div>
+            <div class="text-xs text-[#555d66]">Absarokee &amp; Joliet, Montana</div>
+          </button>
+        </div>
+
+        <button onclick="showKin('alex')" class="text-left p-4 rounded-xl border border-[#d8d0c2] bg-[#f4efe6] hover:border-[#a86442] transition cursor-pointer">
+          <div class="text-[11px] uppercase tracking-wider text-[#6c757d] font-semibold">Hundley Line</div>
+          <div class="serif-heading font-bold text-[#2c3e4c] mt-1">Alex Hundley (Hundly)</div>
+          <div class="text-xs text-[#555d66] mt-0.5">Father or Step-Father of Abbie</div>
+          <div class="mt-2 inline-block px-2 py-0.5 rounded bg-[#a86442] text-[11px] font-medium text-white">Early MT Pioneer</div>
+        </button>
+      </div>
+      <div id="kin-detail" class="mt-4 p-3.5 rounded-lg bg-[#f4efe6] border border-[#ddd4c4] text-xs text-[#3e464e] leading-relaxed">
+        <strong>Selected: Jacob Lande (1860–1921)</strong> — Known farm name <em>Landa / Lande</em> from Fjelberg, Hordaland. Emigrated 1881; cattle rancher out of Absarokee (1900 Little Gem Brand Book: 150 head); died in Joliet, Carbon County, MT.
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 shadow-sm flex flex-col">
+        <h3 class="serif-heading text-lg font-bold text-[#2c3e4c] mb-1">Geographic Life Span (1860–1921)</h3>
+        <p class="text-xs text-[#5c646d] mb-3">Approximate years spent in Norway, intermediate U.S. migration states, and southern Montana (total 60.7 years).</p>
+        <div class="chart-container">
+          <canvas id="lifespanChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 shadow-sm flex flex-col">
+        <h3 class="serif-heading text-lg font-bold text-[#2c3e4c] mb-1">Primary-Source Verification Status</h3>
+        <p class="text-xs text-[#5c646d] mb-3">Live breakdown of confirmed anchor facts versus pending archival retrievals. Toggle items in the Archive Tracker tab.</p>
+        <div class="chart-container">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <div class="mb-4">
+        <h3 class="serif-heading text-lg font-bold text-[#2c3e4c]">Interactive Migration &amp; Settlement Timeline</h3>
+        <p class="text-xs text-[#5c646d]">Select any milestone below to inspect verified context, key questions, and archival disambiguation notes.</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4" id="timeline-buttons"></div>
+      <div id="timeline-detail" class="rounded-lg bg-[#f4efe6] border border-[#ddd4c4] p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 id="tl-title" class="serif-heading text-base font-bold text-[#2c3e4c]"></h4>
+          <span id="tl-badge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#365266] text-white"></span>
+        </div>
+        <p id="tl-desc" class="text-sm text-[#3e464e] leading-relaxed"></p>
+        <p id="tl-details" class="text-xs text-[#4f5760] bg-white/70 rounded p-2.5 border border-[#e0d8cb]"></p>
+        <div id="tl-source" class="text-xs text-[#6a5b4e] font-medium"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-norway" class="hidden space-y-6">
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <h2 class="serif-heading text-xl font-bold text-[#2c3e4c] mb-2">1. Norwegian Origins &amp; Family (1860–1881)</h2>
+      <p class="text-sm text-[#4a525a] leading-relaxed">
+        Research Objective 1 centers on identifying Jacob&rsquo;s full <strong>patronymic name</strong>, parents, siblings, and emigration companions from <strong>Fjelberg parish</strong> (Sunnhordland district of Hordaland, modern Vestland county). Because Norwegian immigrants routinely adopted their home farm name (<em>Landa</em> / <em>Lande</em>) as a fixed American surname, locating the original church book baptism entry is the single most important step to link him to his Norwegian relatives.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 shadow-sm space-y-3">
+        <h3 class="serif-heading text-lg font-bold text-[#2c3e4c]">Name, Parish &amp; Photo Note Disambiguation</h3>
+        <div class="space-y-2.5 text-sm">
+          <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]">
+            <div class="font-semibold text-[#365266]">Patronymic Naming Rule</div>
+            <p class="text-[#4a525a] text-xs mt-1 leading-relaxed">A boy named <em>Jacob</em> (or <em>Jakob</em>) born July 29, 1860 at the <strong>Landa</strong> farm would be entered in Norwegian records as <em>Jacob [Father&rsquo;s Given Name]sen Landa</em>. Note that the vowel shift from <em>Landa</em> to <em>Lande</em> commonly occurred on U.S. shipping manifests, censuses, and county tax rolls.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]">
+            <div class="font-semibold text-[#a86442]">Archival Photo Note: &ldquo;Bugur, Norway&rdquo;</div>
+            <p class="text-[#4a525a] text-xs mt-1 leading-relaxed">There is no parish or town named &ldquo;Bugur&rdquo; in Hordaland. This note on a family photo is almost certainly a cursive misreading of <strong>Bergen</strong> (the primary steamship emigration port for western Norway) or <strong>Fjelberg</strong> (his home parish on the island of Fjelbergøy and surrounding mainland in Sunnhordland).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]">
+            <div class="font-semibold text-[#2c3e4c]">Fjelberg Parish Context</div>
+            <p class="text-[#4a525a] text-xs mt-1 leading-relaxed">Historically, Fjelberg parish encompassed several sub-parishes (<em>sokn</em>) including Fjelberg, Eid, and Ølen. When checking Digitalarkivet, filter broadly by <strong>Fjelberg prestegjeld</strong> (parish) so entries from neighboring farms or chapels are not missed.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 shadow-sm space-y-3">
+        <h3 class="serif-heading text-lg font-bold text-[#2c3e4c]">Digitalarkivet &amp; Local History Targets</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#f4efe6] text-[#2c3e4c] border-b border-[#d8d0c2]">
+                <th class="py-2 px-2.5 font-semibold">Norwegian Source</th>
+                <th class="py-2 px-2.5 font-semibold">Year</th>
+                <th class="py-2 px-2.5 font-semibold">What to Extract</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#ece5d8] text-[#3f4750]">
+              <tr><td class="py-2 px-2.5 font-medium">Fjelberg Ministerialbok</td><td class="py-2 px-2.5">1860</td><td class="py-2 px-2.5">Exact birth/baptism date, parents&rsquo; full names, residence (Landa), godparents (<em>faddere</em>).</td></tr>
+              <tr><td class="py-2 px-2.5 font-medium">Folketelling (Census)</td><td class="py-2 px-2.5">1865</td><td class="py-2 px-2.5">Household at Landa farm (Jacob age ~5); siblings, ages, and parents&rsquo; birth parishes.</td></tr>
+              <tr><td class="py-2 px-2.5 font-medium">Folketelling (Census)</td><td class="py-2 px-2.5">1875</td><td class="py-2 px-2.5">Jacob age ~15; check whether he remained on Landa or worked as a <em>tjenestegutt</em>.</td></tr>
+              <tr><td class="py-2 px-2.5 font-medium">Confirmation Register</td><td class="py-2 px-2.5">c. 1875</td><td class="py-2 px-2.5">Confirms literacy, vaccination date, birth date, and parents&rsquo; names.</td></tr>
+              <tr><td class="py-2 px-2.5 font-medium">Utflyttede (Out-Migration)</td><td class="py-2 px-2.5">1881</td><td class="py-2 px-2.5">Official parish clearance issued before traveling to Bergen for America.</td></tr>
+              <tr><td class="py-2 px-2.5 font-medium">Bergen Police Protocol</td><td class="py-2 px-2.5">1881</td><td class="py-2 px-2.5">Exact departure date, steamship line, destination city, and traveling companions.</td></tr>
+              <tr><td class="py-2 px-2.5 font-medium">Fjelberg Bygdebok</td><td class="py-2 px-2.5">Multi-vol.</td><td class="py-2 px-2.5">Narrative farm history for Landa (sub-farm <em>bruk</em>), connecting generations.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <h3 class="serif-heading text-lg font-bold text-[#2c3e4c] mb-1">Norwegian Genealogy Glossary (Cheat Sheet)</h3>
+      <p class="text-xs text-[#5c646d] mb-3">Quick translations for terms you will encounter in 19th-century Norwegian church books and census lists.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]"><strong class="text-[#365266]">Prestegjeld</strong><p class="text-[#4a525a] mt-0.5">Clerical parish district containing one or more local churches (e.g., Fjelberg prestegjeld).</p></div>
+        <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]"><strong class="text-[#365266]">Sokn</strong><p class="text-[#4a525a] mt-0.5">Sub-parish or local congregation within a larger prestegjeld.</p></div>
+        <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]"><strong class="text-[#365266]">Bruk (bnr.)</strong><p class="text-[#4a525a] mt-0.5">Sub-division or specific parcel of a main farm (<em>gård</em>), like Landa bruk 1 or 2.</p></div>
+        <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]"><strong class="text-[#365266]">Husmann</strong><p class="text-[#4a525a] mt-0.5">Cotter / tenant farmer renting a small plot from a larger landowner.</p></div>
+        <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]"><strong class="text-[#365266]">Tjenestegutt</strong><p class="text-[#4a525a] mt-0.5">Young hired farmhand or servant living and working on a neighbor&rsquo;s farm.</p></div>
+        <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]"><strong class="text-[#365266]">Utflyttede</strong><p class="text-[#4a525a] mt-0.5">Out-migration section of a parish register recording departures to America.</p></div>
+        <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]"><strong class="text-[#365266]">Faddere</strong><p class="text-[#4a525a] mt-0.5">Baptismal sponsors/godparents—often close relatives sharing family surnames.</p></div>
+        <div class="p-3 rounded-lg bg-[#f8f5ef] border border-[#e5dfd3]"><strong class="text-[#365266]">Ministerialbok</strong><p class="text-[#4a525a] mt-0.5">Official parish register kept by the minister (births, confirmations, marriages, deaths).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-migration" class="hidden space-y-6">
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <h2 class="serif-heading text-xl font-bold text-[#2c3e4c] mb-2">2. U.S. Migration, Naturalization &amp; Land Records (1881–1893)</h2>
+      <p class="text-sm text-[#4a525a] leading-relaxed">
+        Research Objective 2 reconstructs Jacob&rsquo;s twelve-year westward trail from Atlantic arrival in 1881 through <strong>Polk County, Wisconsin</strong>, <strong>Washington state</strong>, and the <strong>Gallatin Valley, Montana</strong> before settling near Absarokee (~1893). Pairing naturalization filings with <strong>Bureau of Land Management (BLM) General Land Office (GLO)</strong> patents reveals both his citizenship timeline and exact legal land descriptions.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 shadow-sm flex flex-col">
+      <h3 class="serif-heading text-lg font-bold text-[#2c3e4c] mb-1">Estimated Migration Distance (~7,000+ Miles Total)</h3>
+      <p class="text-xs text-[#5c646d] mb-3">Approximate leg-by-leg travel distances connecting Fjelberg, Norway to Absarokee / Joliet, Montana.</p>
+      <div class="chart-container">
+        <canvas id="distanceChart"></canvas>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-4 shadow-sm border-t-4 border-t-[#365266]">
+        <div class="text-xs font-semibold uppercase text-[#6c757d]">Stage 1 &middot; c. 1881</div>
+        <h3 class="serif-heading font-bold text-[#2c3e4c] mt-1">Polk County, WI</h3>
+        <p class="text-xs text-[#4a525a] mt-1 leading-relaxed">Heavy Norwegian immigrant destination in western Wisconsin. Search 1885 WI State Census, Lutheran church registers, and early Polk County Declaration of Intention indexes.</p>
+      </div>
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-4 shadow-sm border-t-4 border-t-[#4c6f85]">
+        <div class="text-xs font-semibold uppercase text-[#6c757d]">Stage 2 &middot; Mid-1880s</div>
+        <h3 class="serif-heading font-bold text-[#2c3e4c] mt-1">Washington State</h3>
+        <p class="text-xs text-[#4a525a] mt-1 leading-relaxed">Prior to statehood (1889), search Washington Territorial censuses (1885, 1887, 1889), city directories, and agricultural or railroad labor mentions under <em>Lande</em> and <em>Landa</em>.</p>
+      </div>
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-4 shadow-sm border-t-4 border-t-[#8c6b54]">
+        <div class="text-xs font-semibold uppercase text-[#6c757d]">Stage 3 &middot; Late 1880s</div>
+        <h3 class="serif-heading font-bold text-[#2c3e4c] mt-1">Gallatin Valley, MT</h3>
+        <p class="text-xs text-[#4a525a] mt-1 leading-relaxed">Check Gallatin County District Court naturalization indexes, Bozeman-area newspapers, and county tax assessment rolls for livestock or ranching work prior to 1893.</p>
+      </div>
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-4 shadow-sm border-t-4 border-t-[#a86442]">
+        <div class="text-xs font-semibold uppercase text-[#6c757d]">Stage 4 &middot; ~1893</div>
+        <h3 class="serif-heading font-bold text-[#2c3e4c] mt-1">Absarokee, MT</h3>
+        <p class="text-xs text-[#4a525a] mt-1 leading-relaxed">Settled along East Rosebud / Beaver Creek. Remember: Absarokee was in <strong>Carbon County</strong> (formed 1895 from Park &amp; Yellowstone) until <strong>Stillwater County</strong> split off in 1913.</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <h3 class="serif-heading text-lg font-bold text-[#2c3e4c] mb-3">Naturalization &amp; Land Record Targets</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#f4efe6] text-[#2c3e4c] border-b border-[#d8d0c2]">
+              <th class="py-2.5 px-3 font-semibold">Record Type</th>
+              <th class="py-2.5 px-3 font-semibold">Jurisdiction / Repository</th>
+              <th class="py-2.5 px-3 font-semibold">Search Variants &amp; Details to Verify</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ece5d8] text-[#3f4750]">
+            <tr><td class="py-2.5 px-3 font-medium">Passenger Arrival Manifest</td><td class="py-2.5 px-3">New York / Boston / Quebec</td><td class="py-2.5 px-3">Spring–Fall 1881 arrivals; ages 20–21 under <em>Jakob</em>, <em>Jacob</em>, <em>Landa</em>, <em>Lande</em>, or patronymic surname.</td></tr>
+            <tr><td class="py-2.5 px-3 font-medium">Declaration of Intention</td><td class="py-2.5 px-3">Polk Co. WI / Gallatin Co. MT</td><td class="py-2.5 px-3">Often filed within 2–5 years of arrival to qualify for Homestead Act land entries; note exact arrival port.</td></tr>
+            <tr><td class="py-2.5 px-3 font-medium">Petition for Naturalization</td><td class="py-2.5 px-3">Carbon &amp; Stillwater Counties, MT</td><td class="py-2.5 px-3">Check pre-1906 court minute books and post-1906 forms; note East Rosebud neighbor witnesses.</td></tr>
+            <tr><td class="py-2.5 px-3 font-medium">BLM GLO Homestead / Cash Entry</td><td class="py-2.5 px-3">glorecords.blm.gov (MT Meridian)</td><td class="py-2.5 px-3">Filter State = Montana, Surname = Lande / Landa; capture Township, Range, Section, acreage, and date.</td></tr>
+            <tr><td class="py-2.5 px-3 font-medium">County Warranty &amp; Quitclaim Deeds</td><td class="py-2.5 px-3">Carbon, Stillwater &amp; Gallatin Clerks</td><td class="py-2.5 px-3">Check grantor and grantee indexes (1893–1925) for ranch purchases, water rights, and estate transfers.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-[#f4efe6] rounded-xl border border-[#ddd4c4] p-5">
+      <h3 class="serif-heading text-base font-bold text-[#2c3e4c] mb-2">Quick Copy Search Strings</h3>
+      <p class="text-xs text-[#555d66] mb-3">Click any button to copy an exact search query formatted for FamilySearch, Ancestry, BLM GLO, or Chronicling America.</p>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="copyQuery('&quot;Jacob Lande&quot; OR &quot;Jake Lande&quot; Montana', this)" class="px-3 py-1.5 rounded-lg bg-white border border-[#d8d0c2] text-xs font-medium text-[#2c3e4c] hover:bg-[#e7e1d6] transition cursor-pointer">&#128203; &ldquo;Jacob Lande&rdquo; OR &ldquo;Jake Lande&rdquo; Montana</button>
+        <button onclick="copyQuery('&quot;Jacob Landa&quot; 1860 Fjelberg', this)" class="px-3 py-1.5 rounded-lg bg-white border border-[#d8d0c2] text-xs font-medium text-[#2c3e4c] hover:bg-[#e7e1d6] transition cursor-pointer">&#128203; &ldquo;Jacob Landa&rdquo; 1860 Fjelberg</button>
+        <button onclick="copyQuery('&quot;Abbie Lande&quot; OR &quot;Abigail Hundley&quot; Absarokee', this)" class="px-3 py-1.5 rounded-lg bg-white border border-[#d8d0c2] text-xs font-medium text-[#2c3e4c] hover:bg-[#e7e1d6] transition cursor-pointer">&#128203; &ldquo;Abbie Lande&rdquo; OR &ldquo;Abigail Hundley&rdquo;</button>
+        <button onclick="copyQuery('&quot;Jacob Lande&quot; Joliet 1921', this)" class="px-3 py-1.5 rounded-lg bg-white border border-[#d8d0c2] text-xs font-medium text-[#2c3e4c] hover:bg-[#e7e1d6] transition cursor-pointer">&#128203; &ldquo;Jacob Lande&rdquo; Joliet 1921</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-montana" class="hidden space-y-6">
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <h2 class="serif-heading text-xl font-bold text-[#2c3e4c] mb-2">3. Montana Ranching &amp; Community Life (1893–1921)</h2>
+      <p class="text-sm text-[#4a525a] leading-relaxed">
+        Research Objective 3 covers Jacob and Abigail &ldquo;Abbie&rdquo; Hundley Lande&rsquo;s nearly three decades in southern Montana. Anchor evidence from the <strong>1900 <em>Little Gem Brand Book</em></strong> places Jacob out of Absarokee running <strong>150 head of cattle</strong> between <strong>Beaver Creek and the Rosebud River</strong>. Cross-referencing the 1900, 1910, and 1920 U.S. Federal Censuses with local newspapers and vital records completes the picture of his family, citizenship status, and ranching legacy.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <h3 class="serif-heading text-lg font-bold text-[#2c3e4c] mb-3">1900 Cattle Ranching &amp; County Boundary Timeline</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs mb-4">
+        <div class="p-3.5 rounded-lg bg-[#f4efe6] border border-[#ddd4c4]">
+          <div class="font-bold text-[#2c3e4c] uppercase tracking-wide">Pre-1895 Jurisdiction</div>
+          <p class="text-[#4a525a] mt-1 leading-relaxed">Park &amp; Yellowstone Counties covered the area around Absarokee. Check both courthouses for Jacob and Abbie&rsquo;s <strong>1894 marriage license</strong>.</p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-[#f4efe6] border border-[#ddd4c4]">
+          <div class="font-bold text-[#a86442] uppercase tracking-wide">1895–1913: Carbon County</div>
+          <p class="text-[#4a525a] mt-1 leading-relaxed">Carbon County formed in 1895. Running <strong>150 head of cattle</strong> on open range along Beaver Creek &amp; Rosebud River represented a solid, self-sustaining family ranch.</p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-[#f4efe6] border border-[#ddd4c4]">
+          <div class="font-bold text-[#365266] uppercase tracking-wide">1913+: Stillwater Split</div>
+          <p class="text-[#4a525a] mt-1 leading-relaxed">Absarokee became part of newly formed <strong>Stillwater County</strong> in 1913, while <strong>Joliet</strong> (where Jacob died in 1921) remained in Carbon County.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <h3 class="serif-heading text-lg font-bold text-[#2c3e4c] mb-3">1900 / 1910 / 1920 U.S. Federal Census Comparison Matrix</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#f4efe6] text-[#2c3e4c] border-b border-[#d8d0c2]">
+              <th class="py-2.5 px-3 font-semibold">Census Field</th>
+              <th class="py-2.5 px-3 font-semibold">1900 (Carbon Co.)</th>
+              <th class="py-2.5 px-3 font-semibold">1910 (Carbon Co.)</th>
+              <th class="py-2.5 px-3 font-semibold">1920 (Carbon / Stillwater)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#ece5d8] text-[#3f4750]">
+            <tr><td class="py-2 px-3 font-medium">Expected Age</td><td class="py-2 px-3">39 (born Jul 1860)</td><td class="py-2 px-3">49</td><td class="py-2 px-3">59 (1 yr before death)</td></tr>
+            <tr><td class="py-2 px-3 font-medium">County / Town</td><td class="py-2 px-3">Carbon County (Absarokee area)</td><td class="py-2 px-3">Carbon County (pre-1913 split)</td><td class="py-2 px-3">Joliet / Absarokee district</td></tr>
+            <tr><td class="py-2 px-3 font-medium">Immigration &amp; Status</td><td class="py-2 px-3">Check yr (1881) &amp; AL / PA / NA</td><td class="py-2 px-3">Check yr &amp; naturalization yr</td><td class="py-2 px-3">Check NA year &amp; native tongue</td></tr>
+            <tr><td class="py-2 px-3 font-medium">Occupation / Ranch</td><td class="py-2 px-3">Stock raiser / cattle rancher</td><td class="py-2 px-3">Owned vs. mortgaged ranch</td><td class="py-2 px-3">Farmer / rancher / retired</td></tr>
+            <tr><td class="py-2 px-3 font-medium">Household &amp; Neighbors</td><td class="py-2 px-3">Abbie (m. 1894); children; Alex Hundley</td><td class="py-2 px-3">Abbie; children; hired hands</td><td class="py-2 px-3">Abbie; adult children; Joliet neighbors</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 shadow-sm space-y-3">
+        <h3 class="serif-heading text-lg font-bold text-[#2c3e4c]">1900 Little Gem Brand Book &amp; Hundley Kinship</h3>
+        <div class="p-4 rounded-lg bg-[#f4efe6] border border-[#ddd4c4] text-sm text-[#3e464e] space-y-2">
+          <p><strong>Verified Brand Book Entry (1900):</strong> Recorded out of <strong>Absarokee, Montana</strong> running <strong>150 head of cattle</strong> on open range between <strong>Beaver Creek and the Rosebud River</strong>.</p>
+          <p><strong>Marriage Anchor (1894):</strong> Married <strong>Abigail &ldquo;Abbie&rdquo; Hundley</strong>, daughter or step-daughter of early Montana pioneer <strong>Alex Hundley (Hundly)</strong>.</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 shadow-sm space-y-3">
+        <h3 class="serif-heading text-lg font-bold text-[#2c3e4c]">Montana Newspaper &amp; Death Record Targets</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded bg-[#efeae1] text-xs font-medium text-[#2c3e4c]">Carbon County Chronicle</span>
+          <span class="px-2.5 py-1 rounded bg-[#efeae1] text-xs font-medium text-[#2c3e4c]">Joliet Independent</span>
+          <span class="px-2.5 py-1 rounded bg-[#efeae1] text-xs font-medium text-[#2c3e4c]">Stillwater County News</span>
+          <span class="px-2.5 py-1 rounded bg-[#efeae1] text-xs font-medium text-[#2c3e4c]">Billings Gazette</span>
+          <span class="px-2.5 py-1 rounded bg-[#efeae1] text-xs font-medium text-[#2c3e4c]">Chronicling America</span>
+        </div>
+        <ul class="text-xs text-[#4a525a] space-y-1.5 leading-relaxed">
+          <li>&bull; <strong>1893–1920 Mentions:</strong> Ranching sales, brand notices, livestock shipments, road/school petitions, and social columns.</li>
+          <li>&bull; <strong>March–April 1921 Obituaries:</strong> Search following his March 29, 1921 death for surviving siblings in Norway or Wisconsin.</li>
+          <li>&bull; <strong>1921 Montana Death Certificate:</strong> Request from Montana Vital Statistics (Joliet, Carbon Co.) for parents&rsquo; names and burial site.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-checklist" class="hidden space-y-6">
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <h2 class="serif-heading text-xl font-bold text-[#2c3e4c] mb-2">Direct Archive Links Hub</h2>
+      <p class="text-xs text-[#555d66] mb-3">Jump straight into the primary repositories mentioned in this dossier (opens in a new tab).</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+        <a href="https://www.digitalarkivet.no/en/" target="_blank" rel="noopener" class="p-3 rounded-lg bg-[#f4efe6] border border-[#d8d0c2] hover:bg-[#e7e1d6] transition text-center font-semibold text-[#2c3e4c]">&#127475;&#127476; Digitalarkivet</a>
+        <a href="https://glorecords.blm.gov/" target="_blank" rel="noopener" class="p-3 rounded-lg bg-[#f4efe6] border border-[#d8d0c2] hover:bg-[#e7e1d6] transition text-center font-semibold text-[#2c3e4c]">&#128506; BLM GLO Land</a>
+        <a href="https://chroniclingamerica.loc.gov/" target="_blank" rel="noopener" class="p-3 rounded-lg bg-[#f4efe6] border border-[#d8d0c2] hover:bg-[#e7e1d6] transition text-center font-semibold text-[#2c3e4c]">&#128240; Chronicling America</a>
+        <a href="https://www.mtmemory.org/" target="_blank" rel="noopener" class="p-3 rounded-lg bg-[#f4efe6] border border-[#d8d0c2] hover:bg-[#e7e1d6] transition text-center font-semibold text-[#2c3e4c]">&#127956; MT Memory Project</a>
+        <a href="https://www.findagrave.com/" target="_blank" rel="noopener" class="p-3 rounded-lg bg-[#f4efe6] border border-[#d8d0c2] hover:bg-[#e7e1d6] transition text-center font-semibold text-[#2c3e4c]">&#129702; Find A Grave</a>
+        <a href="https://www.familysearch.org/" target="_blank" rel="noopener" class="p-3 rounded-lg bg-[#f4efe6] border border-[#d8d0c2] hover:bg-[#e7e1d6] transition text-center font-semibold text-[#2c3e4c]">&#127795; FamilySearch</a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h2 class="serif-heading text-xl font-bold text-[#2c3e4c]">Primary-Source Verification Tracker</h2>
+          <p class="text-sm text-[#4a525a] mt-1">Status changes and family notes auto-save in your browser. Use <strong>Export / Import JSON</strong> to share updates with your Dad and Brother.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="filter-category" onchange="renderChecklist()" class="rounded-lg border border-[#d8d0c2] bg-[#f8f5ef] text-xs sm:text-sm px-3 py-1.5 text-[#2c3e4c]">
+            <option value="All">All Categories</option>
+            <option value="Anchor Fact">Anchor Fact</option>
+            <option value="Norway">Norway (Digitalarkivet)</option>
+            <option value="Migration & Land">Migration &amp; Land</option>
+            <option value="Montana Census">Montana Census</option>
+            <option value="Newspapers & Vital">Newspapers &amp; Vital</option>
+          </select>
+          <button onclick="exportData()" class="px-3 py-1.5 rounded-lg bg-[#365266] text-[#f8f5ef] text-xs font-medium hover:opacity-90 transition cursor-pointer">&#11015; Export JSON</button>
+          <label class="px-3 py-1.5 rounded-lg bg-[#efeae1] border border-[#d8d0c2] text-[#2c3e4c] text-xs font-medium hover:bg-[#e4ddd1] transition cursor-pointer">
+            &#11014; Import JSON
+            <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <div class="flex justify-between text-xs text-[#4a525a] mb-1">
+          <span>Overall Verification Progress (auto-saved)</span>
+          <span id="progress-text" class="font-semibold text-[#2c3e4c]"></span>
+        </div>
+        <div class="w-full h-2.5 bg-[#e7e1d6] rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-[#365266] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#e0d8cb] p-5 shadow-sm">
+      <h3 class="serif-heading text-lg font-bold text-[#2c3e4c] mb-2">Records Coverage by Category</h3>
+      <div class="chart-container">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#e0d8cb] overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#f4efe6] text-[#2c3e4c] border-b border-[#d8d0c2]">
+              <th class="py-3 px-4 font-semibold">Record / Anchor Item &amp; Family Notes</th>
+              <th class="py-3 px-4 font-semibold">Category</th>
+              <th class="py-3 px-4 font-semibold">Repository / Source</th>
+              <th class="py-3 px-4 font-semibold text-right">Status (Toggle)</th>
+            </tr>
+          </thead>
+          <tbody id="checklist-body" class="divide-y divide-[#ece5d8]"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bg-[#efeae1] border-t border-[#d8d0c2] py-4 mt-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-[#5a626a]">
+    <span>Jacob Lande (1860–1921) &middot; Interactive Primary-Source Research Dashboard</span>
+    <span>Digitalarkivet &middot; NARA &middot; BLM GLO &middot; Montana Newspapers &amp; Vital Statistics</span>
+  </div>
+</footer>
+
+<script>
+const STORAGE_KEY = 'jacob_lande_dossier_v2';
+
+const kinNotes = {
+  jacob: "<strong>Selected: Jacob Lande (1860–1921)</strong> — Known farm name <em>Landa / Lande</em> from Fjelberg, Hordaland. Emigrated 1881; cattle rancher out of Absarokee (1900 Little Gem Brand Book: 150 head); died in Joliet, Carbon County, MT.",
+  abbie: "<strong>Selected: Abigail &ldquo;Abbie&rdquo; Hundley</strong> — Married Jacob Lande in 1894. Search Park County and Yellowstone County marriage books (pre-1895 Carbon split) and check 1900–1920 censuses for her exact birth year, birthplace, and parents' origins.",
+  alex: "<strong>Selected: Alex Hundley (Hundly)</strong> — Early Montana pioneer identified as father or step-father of Abigail Hundley. Look for adjacent households in the 1900 Carbon County census and early Absarokee land records.",
+  parents: "<strong>Selected: Landa Parents &amp; Siblings (Pending)</strong> — Target the 1860 Fjelberg Ministerialbok baptism entry (July 29, 1860) and 1865/1875 Norwegian censuses for the Landa farm to identify Jacob's patronymic name, parents, and siblings."
+};
+
+const timelineData = [
+  {
+    year: "1860",
+    label: "Fjelberg, Norway",
+    badge: "Verified Anchor",
+    title: "July 29, 1860 — Birth at Landa Farm, Fjelberg Parish",
+    desc: "Born in Hordaland (modern Vestland), western Norway at the Landa farm. Exact patronymic name, parents, and godparents remain priority lookup targets in the Fjelberg Ministerialbok.",
+    details: "Key Question: Who were Jacob's parents and siblings on the Landa farm in the 1865 and 1875 censuses? Checking godparents (faddere) often reveals aunts, uncles, and grandparents.",
+    source: "Primary Target: Digitalarkivet Fjelberg Parish Church Books & 1865/1875 Censuses"
+  },
+  {
+    year: "1881",
+    label: "Emigration",
+    badge: "Verified Anchor",
+    title: "1881 — Emigration from Western Norway to the U.S.",
+    desc: "Departed Norway around age 20–21. An archival photo annotation lists 'Bugur, Norway,' almost certainly a cursive transcription error for Bergen (emigration port) or Fjelberg (home parish).",
+    details: "Key Question: Did Jacob travel alone or with a brother, cousin, or neighbor from Fjelberg? Check Bergen police emigration protocols for consecutive ticket numbers on the same departure date.",
+    source: "Primary Target: Bergen Police Emigration Protocols & Parish Utflyttede Lists"
+  },
+  {
+    year: "1881–88",
+    label: "WI & WA",
+    badge: "Migration Stage",
+    title: "Polk County, Wisconsin & Washington State",
+    desc: "Intermediate U.S. settlements traced before Jacob moved into Montana Territory. Target the 1885 Wisconsin State Census and late-1880s Washington Territorial records.",
+    details: "Key Question: Did he file his initial Declaration of Intention ('first papers') in Polk County, WI before moving west? Early Norwegian Lutheran parish registers may also record his stay.",
+    source: "Primary Target: WI/WA State & Territorial Censuses, County Directories, Church Registers"
+  },
+  {
+    year: "c. 1889–92",
+    label: "Gallatin Valley",
+    badge: "Migration Stage",
+    title: "Gallatin Valley, Montana",
+    desc: "Resided in the Gallatin Valley prior to settling permanently along the East Rosebud and Beaver Creek corridor near Absarokee.",
+    details: "Key Question: Was Jacob working as a ranch hand or leasing land in Gallatin County? Check Bozeman-area newspapers and Gallatin County clerk naturalization indexes.",
+    source: "Primary Target: Gallatin County Clerk Naturalization & Tax Assessment Rolls"
+  },
+  {
+    year: "1893–1900",
+    label: "Absarokee Ranch",
+    badge: "Verified Anchor",
+    title: "1894 Marriage & 1900 Little Gem Brand Book",
+    desc: "Settled near Absarokee (~1893), married Abigail 'Abbie' Hundley in 1894 (connected to early pioneer Alex Hundley), and ran 150 head of cattle between Beaver Creek and the Rosebud River.",
+    details: "Key Question: Because Carbon County was created in 1895 (and Stillwater in 1913), check Park County and Yellowstone County marriage records for the 1894 Lande–Hundley marriage license.",
+    source: "Primary Anchor: 1900 Little Gem Brand Book & Carbon County 1900 Census Target"
+  },
+  {
+    year: "1921",
+    label: "Joliet, MT",
+    badge: "Verified Anchor",
+    title: "March 29, 1921 — Death in Joliet, Carbon County, Montana",
+    desc: "Died at age 60 in Joliet, Montana. Priority records include the Montana death certificate, Joliet Independent / Billings Gazette obituaries, and probate estate files.",
+    details: "Key Question: Obituaries and probate packets from 1921 frequently list surviving siblings back in Norway or Wisconsin, helping confirm his Norwegian family tree.",
+    source: "Primary Target: Montana Vital Statistics, Carbon County Probate & Local Newspapers"
+  }
+];
+
+const defaultItems = [
+  { id: 1, title: "Birth date Jul 29, 1860 & Landa farm origin", category: "Anchor Fact", repo: "Known Anchor Fact", status: "Verified", note: "" },
+  { id: 2, title: "Emigration year 1881 ('Bugur' note flagged)", category: "Anchor Fact", repo: "Archival Photo Note", status: "Verified", note: "" },
+  { id: 3, title: "1894 marriage to Abigail 'Abbie' Hundley", category: "Anchor Fact", repo: "Known Anchor Fact", status: "Verified", note: "" },
+  { id: 4, title: "150 head cattle (Beaver Creek / Rosebud River)", category: "Anchor Fact", repo: "1900 Little Gem Brand Book", status: "Verified", note: "" },
+  { id: 5, title: "Death Mar 29, 1921 in Joliet, Carbon Co., MT", category: "Anchor Fact", repo: "Known Anchor Fact", status: "Verified", note: "" },
+  { id: 6, title: "Fjelberg baptism entry & patronymic name", category: "Norway", repo: "Digitalarkivet (Kirkebøker)", status: "Pending", note: "" },
+  { id: 7, title: "1865 & 1875 Norwegian censuses (Landa farm)", category: "Norway", repo: "Digitalarkivet", status: "Pending", note: "" },
+  { id: 8, title: "Fjelberg bygdebok farm history extract", category: "Norway", repo: "Norwegian Local History", status: "Pending", note: "" },
+  { id: 9, title: "1881 Bergen emigration protocol & ship manifest", category: "Norway", repo: "Digitalarkivet / NARA", status: "Pending", note: "" },
+  { id: 10, title: "Polk County, WI & WA Territorial records", category: "Migration & Land", repo: "WI/WA State Archives", status: "Pending", note: "" },
+  { id: 11, title: "Declaration of Intention & Petition for Naturalization", category: "Migration & Land", repo: "County District Courts", status: "Pending", note: "" },
+  { id: 12, title: "BLM GLO homestead / cash entry patent", category: "Migration & Land", repo: "glorecords.blm.gov", status: "Pending", note: "" },
+  { id: 13, title: "County deeds (Carbon, Stillwater, Gallatin)", category: "Migration & Land", repo: "County Clerks", status: "Pending", note: "" },
+  { id: 14, title: "1900, 1910 & 1920 U.S. Federal Censuses", category: "Montana Census", repo: "NARA / FamilySearch", status: "In Review", note: "" },
+  { id: 15, title: "1894 Marriage License (Park / Yellowstone Co.)", category: "Montana Census", repo: "County Clerk", status: "Pending", note: "" },
+  { id: 16, title: "Alex Hundley / Hundly kinship documentation", category: "Montana Census", repo: "County Marriage / Census", status: "Pending", note: "" },
+  { id: 17, title: "MT newspaper mentions & March 1921 obituary", category: "Newspapers & Vital", repo: "MT Newspapers / Chronicling America", status: "Pending", note: "" },
+  { id: 18, title: "MT death certificate & Carbon Co. probate file", category: "Newspapers & Vital", repo: "MT Vital Records / Clerk", status: "Pending", note: "" }
+];
+
+let checklistItems = loadChecklist();
+let lifespanChart, statusChart, categoryChart, distanceChart;
+
+function loadChecklist() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(defaultItems));
+}
+
+function saveChecklist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistItems));
+  } catch (e) {}
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(checklistItems, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'jacob_lande_research_notes.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (Array.isArray(imported)) {
+        checklistItems = imported;
+        saveChecklist();
+        renderChecklist();
+        updateCharts();
+        alert('Research notes imported successfully!');
+      }
+    } catch (err) {
+      alert('Could not read JSON file.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function showKin(key) {
+  document.getElementById('kin-detail').innerHTML = kinNotes[key] || kinNotes.jacob;
+}
+
+function switchTab(tabId) {
+  const tabs = ['overview', 'norway', 'migration', 'montana', 'checklist'];
+  tabs.forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabId);
+    const btn = document.getElementById('btn-' + t);
+    btn.className = (t === tabId ? 'tab-active' : 'tab-inactive') + ' px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition';
+  });
+  if (tabId === 'overview') {
+    if (lifespanChart) lifespanChart.resize();
+    if (statusChart) statusChart.resize();
+  }
+  if (tabId === 'migration' && distanceChart) {
+    distanceChart.resize();
+  }
+  if (tabId === 'checklist' && categoryChart) {
+    categoryChart.resize();
+  }
+}
+
+function renderTimeline(activeIndex = 0) {
+  const btnWrap = document.getElementById('timeline-buttons');
+  btnWrap.innerHTML = '';
+  timelineData.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    const isActive = idx === activeIndex;
+    btn.className = `p-2.5 rounded-lg border text-left transition cursor-pointer ${isActive ? 'bg-[#365266] text-[#f8f5ef] border-[#365266]' : 'bg-[#f8f5ef] text-[#2c3e4c] border-[#d8d0c2] hover:bg-[#efeae1]'}`;
+    btn.innerHTML = `<div class="text-xs font-bold">${item.year}</div><div class="text-xs truncate opacity-90">${item.label}</div>`;
+    btn.onclick = () => renderTimeline(idx);
+    btnWrap.appendChild(btn);
+  });
+  const active = timelineData[activeIndex];
+  document.getElementById('tl-title').textContent = active.title;
+  document.getElementById('tl-badge').textContent = active.badge;
+  document.getElementById('tl-desc').textContent = active.desc;
+  document.getElementById('tl-details').textContent = active.details;
+  document.getElementById('tl-source').textContent = active.source;
+}
+
+function copyQuery(text, btn) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '&#9989; Copied!';
+      setTimeout(() => { btn.innerHTML = orig; }, 1400);
+    });
+  }
+}
+
+function cycleStatus(id) {
+  const order = ['Pending', 'In Review', 'Verified'];
+  const item = checklistItems.find(i => i.id === id);
+  if (!item) return;
+  item.status = order[(order.indexOf(item.status) + 1) % order.length];
+  saveChecklist();
+  renderChecklist();
+  updateCharts();
+}
+
+function updateNote(id, value) {
+  const item = checklistItems.find(i => i.id === id);
+  if (!item) return;
+  item.note = value;
+  saveChecklist();
+}
+
+function getStatusBadgeClass(status) {
+  if (status === 'Verified') return 'bg-[#2f6653] text-white';
+  if (status === 'In Review') return 'bg-[#c28135] text-white';
+  return 'bg-[#e4ddd1] text-[#3e464e]';
+}
+
+function escapeAttr(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderChecklist() {
+  const filter = document.getElementById('filter-category').value;
+  const tbody = document.getElementById('checklist-body');
+  tbody.innerHTML = '';
+  const filtered = filter === 'All' ? checklistItems : checklistItems.filter(i => i.category === filter);
+
+  filtered.forEach(item => {
+    const tr = document.createElement('tr');
+    tr.className = 'hover:bg-[#faf8f4] transition align-top';
+    tr.innerHTML = `
+      <td class="py-3 px-4">
+        <div class="font-medium text-[#2c3e4c]">${item.title}</div>
+        <input type="text" placeholder="Add family research note (auto-saved)..." value="${escapeAttr(item.note)}" onchange="updateNote(${item.id}, this.value)" class="mt-1.5 w-full rounded border border-[#e0d8cb] bg-[#fbf9f5] px-2 py-1 text-xs text-[#3f4750] focus:outline-none focus:border-[#365266] no-print">
+        ${item.note ? `<div class="hidden print:block text-xs text-[#555d66] mt-1">Note: ${escapeAttr(item.note)}</div>` : ''}
+      </td>
+      <td class="py-3 px-4 text-[#555d66] whitespace-nowrap">${item.category}</td>
+      <td class="py-3 px-4 text-[#555d66]">${item.repo}</td>
+      <td class="py-3 px-4 text-right whitespace-nowrap">
+        <button onclick="cycleStatus(${item.id})" class="px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${getStatusBadgeClass(item.status)}">${item.status}</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  const verifiedCount = checklistItems.filter(i => i.status === 'Verified').length;
+  const pct = Math.round((verifiedCount / checklistItems.length) * 100);
+  document.getElementById('progress-text').textContent = `${verifiedCount} of ${checklistItems.length} verified (${pct}%)`;
+  document.getElementById('progress-bar').style.width = `${pct}%`;
+}
+
+function initCharts() {
+  lifespanChart = new Chart(document.getElementById('lifespanChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Fjelberg, Norway\n(1860–1881)', 'WI / WA / Gallatin\n(1881–1893)', 'Carbon/Stillwater MT\n(1893–1921)'],
+      datasets: [{
+        label: 'Years',
+        data: [21, 12, 27.7],
+        backgroundColor: ['#365266', '#8c6b54', '#a86442'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `~${ctx.raw} years` } } },
+      scales: { x: { beginAtZero: true, max: 32, title: { display: true, text: 'Approximate Years' } } }
+    }
+  });
+
+  statusChart = new Chart(document.getElementById('statusChart').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Verified', 'In Review', 'Pending'],
+      datasets: [{
+        data: [0, 0, 0],
+        backgroundColor: ['#2f6653', '#c28135', '#d8d0c2'],
+        borderWidth: 2,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+  });
+
+  distanceChart = new Chart(document.getElementById('distanceChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Bergen \u2192 Atlantic Port', 'Port \u2192 Polk Co., WI', 'WI \u2192 Washington State', 'WA \u2192 Gallatin Valley', 'Gallatin \u2192 Absarokee'],
+      datasets: [{
+        label: 'Est. Miles',
+        data: [3500, 1200, 1650, 700, 110],
+        backgroundColor: ['#2c3e4c', '#365266', '#4c6f85', '#8c6b54', '#a86442'],
+        borderRadius: 5
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `~${ctx.raw.toLocaleString()} miles` } } },
+      scales: { x: { beginAtZero: true, title: { display: true, text: 'Approximate Miles' } } }
+    }
+  });
+
+  categoryChart = new Chart(document.getElementById('categoryChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Anchor Fact', 'Norway', 'Migration & Land', 'Montana Census', 'Newspapers & Vital'],
+      datasets: [
+        { label: 'Verified', data: [0, 0, 0, 0, 0], backgroundColor: '#2f6653', borderRadius: 4 },
+        { label: 'Pending / Review', data: [0, 0, 0, 0, 0], backgroundColor: '#d8d0c2', borderRadius: 4 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+
+  updateCharts();
+}
+
+function updateCharts() {
+  const verified = checklistItems.filter(i => i.status === 'Verified').length;
+  const review = checklistItems.filter(i => i.status === 'In Review').length;
+  const pending = checklistItems.filter(i => i.status === 'Pending').length;
+  statusChart.data.datasets[0].data = [verified, review, pending];
+  statusChart.update();
+
+  const cats = ['Anchor Fact', 'Norway', 'Migration & Land', 'Montana Census', 'Newspapers & Vital'];
+  categoryChart.data.datasets[0].data = cats.map(c => checklistItems.filter(i => i.category === c && i.status === 'Verified').length);
+  categoryChart.data.datasets[1].data = cats.map(c => checklistItems.filter(i => i.category === c && i.status !== 'Verified').length);
+  categoryChart.update();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderTimeline(0);
+  renderChecklist();
+  initCharts();
+});
+</script>
+</body>
+</html>
